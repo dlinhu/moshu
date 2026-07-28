@@ -1,0 +1,131 @@
+<h2>应用整体布局 — 你倾向哪种？</h2>
+<p class="subtitle">这是编辑器的主工作区结构，决定了文档管理、编辑、预览的空间关系</p>
+
+<div class="options" data-multiselect>
+  <div class="option" data-choice="layout-a" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>经典三栏式 (VS Code 风格)</h3>
+      <div class="section">
+        <div class="mockup">
+          <div class="mockup-header">布局 A：三栏式</div>
+          <div class="mockup-body">
+            <div class="mock-nav">📁 文件 | 📝 编辑 | 👁 预览 | 🔍 搜索 | ⚙ 设置</div>
+            <div style="display:flex;min-height:400px">
+              <div style="background:#1e1e2e;color:#cdd6f4;width:200px;padding:10px;font-size:12px;border-right:1px solid #313244">
+                <div style="font-weight:bold;margin-bottom:8px">📂 文件浏览器</div>
+                <div style="padding-left:8px">📁 Work</div>
+                <div style="padding-left:16px;color:#a6e3a1">📄 README.md</div>
+                <div style="padding-left:16px">📄 notes.md</div>
+                <div style="padding-left:8px;margin-top:4px">📁 Personal</div>
+                <div style="padding-left:16px">📄 todo.md</div>
+                <div style="padding-left:16px">📄 journal.md</div>
+              </div>
+              <div style="flex:1;display:flex;flex-direction:column;background:#181825;min-width:0">
+                <div style="display:flex;background:#11111b;padding:4px 8px;gap:2px;font-size:11px">
+                  <div style="background:#1e1e2e;padding:4px 12px;border-radius:4px 4px 0 0;color:#cdd6f4">📄 README.md</div>
+                  <div style="padding:4px 12px;color:#6c7086">📄 notes.md</div>
+                </div>
+                <div style="flex:1;display:flex">
+                  <div style="flex:1;background:#1e1e2e;padding:12px;font-size:12px;color:#cdd6f4;border-right:1px solid #313244;font-family:monospace">
+                    # README<br><br>## Introduction<br><br>This is a<br>markdown editor<br><br>## Features<br>- Edit<br>- Preview<br>- Diff
+                  </div>
+                  <div style="flex:1;background:#1e1e2e;padding:12px;font-size:13px;color:#cdd6f4;overflow:hidden">
+                    <div style="font-size:10px;margin-bottom:4px;color:#6c7086">预览</div>
+                    <h3 style="margin:0 0 6px">README</h3>
+                    <h4 style="color:#89b4fa;margin:8px 0 4px">Introduction</h4>
+                    <p style="margin:2px 0;font-size:12px">This is a markdown editor</p>
+                    <h4 style="color:#89b4fa;margin:8px 0 4px">Features</h4>
+                    <p style="margin:2px 0;font-size:12px"><span style="color:#a6e3a1">✓</span> Edit</p>
+                    <p style="margin:2px 0;font-size:12px"><span style="color:#a6e3a1">✓</span> Preview</p>
+                    <p style="margin:2px 0;font-size:12px"><span style="color:#a6e3a1">✓</span> Diff</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="layout-b" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>侧边栏 + 标签页 + 内容区 (Notion 风格)</h3>
+      <div class="section">
+        <div class="mockup">
+          <div class="mockup-header">布局 B：侧边栏 + 标签页 + 内容区</div>
+          <div class="mockup-body">
+            <div class="mock-nav">📝 Markdown Studio</div>
+            <div style="display:flex;min-height:400px">
+              <div style="background:#f7f7f8;width:220px;padding:10px;font-size:12px;border-right:1px solid #e5e5e5;color:#333">
+                <div style="font-weight:bold;margin-bottom:12px">📁 工作区</div>
+                <div style="padding:4px 8px;border-radius:4px;cursor:pointer;background:#e3e3e8">📄 README.md</div>
+                <div style="padding:4px 8px;border-radius:4px;cursor:pointer">📄 产品需求.md</div>
+                <div style="padding:4px 8px;border-radius:4px;cursor:pointer">📄 会议纪要.md</div>
+                <div style="margin-top:12px;padding-top:8px;border-top:1px solid #e5e5e5;font-weight:bold">📁 项目文档</div>
+                <div style="padding:4px 8px;border-radius:4px;cursor:pointer;margin-left:8px">📄 技术方案.md</div>
+                <div style="padding:4px 8px;border-radius:4px;cursor:pointer;margin-left:8px">📄 API文档.md</div>
+              </div>
+              <div style="flex:1;display:flex;flex-direction:column;min-width:0;background:#fff">
+                <div style="display:flex;background:#f0f0f0;padding:2px 4px;gap:2px;font-size:11px;border-bottom:1px solid #e5e5e5">
+                  <div style="background:#fff;padding:6px 14px;border-radius:4px 4px 0 0;border:1px solid #e5e5e5;border-bottom:1px solid #fff">📄 README.md</div>
+                  <div style="padding:6px 14px;color:#888">📄 产品需求.md</div>
+                  <div style="padding:6px 14px;color:#888">📄 会议纪要.md</div>
+                </div>
+                <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px">
+                  <div style="max-width:700px;width:100%;padding:20px;font-size:18px;line-height:1.8;color:#222">
+                    <h2 style="font-size:24px;margin-bottom:16px">README</h2>
+                    <h3 style="font-size:18px;color:#555">Introduction</h3>
+                    <p>This is a markdown editor designed for cross-platform use.</p>
+                    <h3 style="font-size:18px;color:#555;margin-top:20px">Features</h3>
+                    <div style="display:flex;gap:6px;margin-top:8px">
+                      <span style="background:#e8f5e9;color:#2e7d32;padding:2px 10px;border-radius:10px;font-size:12px">Edit</span>
+                      <span style="background:#e8f5e9;color:#2e7d32;padding:2px 10px;border-radius:10px;font-size:12px">Preview</span>
+                      <span style="background:#e8f5e9;color:#2e7d32;padding:2px 10px;border-radius:10px;font-size:12px">Diff</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="layout-c" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>极简居中编辑 (Typora / iA Writer 风格)</h3>
+      <div class="section">
+        <div class="mockup">
+          <div class="mockup-header">布局 C：极简居中</div>
+          <div class="mockup-body">
+            <div style="display:flex;flex-direction:column;min-height:400px;background:#1a1a2e">
+              <div style="display:flex;justify-content:space-between;padding:8px 16px;background:#16213e;color:#aaa;font-size:11px">
+                <span>📁 文档列表</span>
+                <span>⚙</span>
+              </div>
+              <div style="flex:1;display:flex;align-items:center;justify-content:center">
+                <div style="max-width:650px;width:100%;padding:30px 40px;background:#fff;border-radius:8px;box-shadow:0 4px 24px rgba(0,0,0,0.3);font-size:16px;line-height:1.8;color:#333">
+                  <h2 style="font-size:22px;margin-bottom:12px;font-weight:700;color:#111">README</h2>
+                  <h3 style="font-size:16px;color:#555;margin:16px 0 8px">Introduction</h3>
+                  <p style="margin:4px 0">This is a cross-platform Markdown editor.</p>
+                  <h3 style="font-size:16px;color:#555;margin:16px 0 8px">Features</h3>
+                  <p style="margin:4px 0"><span style="color:#27ae60">✓</span> Real-time WYSIWYG editing</p>
+                  <p style="margin:4px 0"><span style="color:#27ae60">✓</span> Live preview</p>
+                  <p style="margin:4px 0"><span style="color:#27ae60">✓</span> Git-style diff</p>
+                </div>
+              </div>
+              <div style="text-align:center;padding:4px;font-size:10px;color:#555;background:#16213e">
+                1 / 5 documents
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

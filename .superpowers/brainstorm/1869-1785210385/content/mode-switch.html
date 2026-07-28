@@ -1,0 +1,105 @@
+<h2>编辑模式切换方式 — 三种模式怎么切换？</h2>
+<p class="subtitle">分栏模式、即时渲染(WYSIWYG)、纯编辑/纯预览，这三者之间的切换体验很关键</p>
+
+<div class="options">
+  <div class="option" data-choice="switch-a" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>顶部 Tab 切换 (VS Code 风格)</h3>
+      <div class="section">
+        <div class="mockup">
+          <div class="mockup-header">三模式 Tab 切换</div>
+          <div class="mockup-body">
+            <div style="display:flex;flex-direction:column;min-height:280px;background:#1e1e2e">
+              <div style="display:flex;align-items:center;padding:6px 12px;background:#181825;border-bottom:1px solid #313244;gap:0">
+                <div style="padding:6px 14px;font-size:12px;color:#cdd6f4;border-bottom:2px solid #89b4fa;cursor:pointer">▐│▌ 分栏</div>
+                <div style="padding:6px 14px;font-size:12px;color:#6c7086;cursor:pointer">📝 即时渲染</div>
+                <div style="padding:6px 14px;font-size:12px;color:#6c7086;cursor:pointer">📄 纯编辑</div>
+                <div style="padding:6px 14px;font-size:12px;color:#6c7086;cursor:pointer">👁 纯预览</div>
+              </div>
+              <div style="flex:1;display:flex;padding:12px;gap:12px">
+                <div style="flex:1;background:#11111b;padding:8px;font-size:11px;color:#a6adc8;font-family:monospace;border-radius:6px">
+                  <span style="color:#6c7086">1</span> <span style="color:#f38ba8">#</span> <span style="color:#f9e2af">README</span><br>
+                  <span style="color:#6c7086">2</span><br>
+                  <span style="color:#6c7086">3</span> <span style="color:#f38ba8">##</span> <span style="color:#f9e2af">简介</span><br>
+                  <span style="color:#6c7086">4</span><br>
+                  <span style="color:#6c7086">5</span> 跨平台 Markdown 编辑器
+                </div>
+                <div style="flex:1;background:#11111b;padding:8px;font-size:12px;color:#cdd6f4;border-radius:6px">
+                  <div style="font-size:9px;color:#6c7086;margin-bottom:4px">👁 预览</div>
+                  <h4 style="margin:4px 0;color:#89b4fa">README</h4>
+                  <p style="font-size:10px;margin:4px 0">跨平台 Markdown 编辑器</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="switch-b" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>浮动按钮切换 (快捷切换)</h3>
+      <div class="section">
+        <div class="mockup">
+          <div class="mockup-header">浮动按钮切换</div>
+          <div class="mockup-body">
+            <div style="display:flex;flex-direction:column;min-height:280px;background:#1e1e2e;position:relative">
+              <div style="flex:1;display:flex;padding:12px;gap:12px">
+                <div style="flex:1;background:#11111b;padding:8px;font-size:11px;color:#a6adc8;font-family:monospace;border-radius:6px">
+                  <span style="color:#6c7086">1</span> <span style="color:#f38ba8">#</span> README<br>
+                  <span style="color:#6c7086">2</span><br>
+                  <span style="color:#6c7086">3</span> <span style="color:#f38ba8">##</span> 简介<br>
+                  <span style="color:#6c7086">4</span><br>
+                  <span style="color:#6c7086">5</span> Markdown 编辑器
+                </div>
+                <div style="flex:1;background:#11111b;padding:8px;font-size:12px;color:#cdd6f4;border-radius:6px">
+                  <div style="font-size:9px;color:#6c7086;margin-bottom:4px">👁 预览</div>
+                  <h4 style="margin:4px 0;color:#89b4fa">README</h4>
+                  <p style="font-size:10px;margin:4px 0">Markdown 编辑器</p>
+                </div>
+              </div>
+              <div style="position:absolute;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:8px;background:#313244;padding:6px 12px;border-radius:20px;font-size:11px">
+                <div style="padding:4px 10px;background:#89b4fa;color:#111;border-radius:12px">▐│▌</div>
+                <div style="padding:4px 10px;color:#cdd6f4">✏</div>
+                <div style="padding:4px 10px;color:#cdd6f4">📄</div>
+                <div style="padding:4px 10px;color:#cdd6f4">👁</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="switch-c" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>快捷键驱动 + 底部状态栏 (Typora 风格)</h3>
+      <div class="section">
+        <div class="mockup">
+          <div class="mockup-header">快捷键 + 状态栏</div>
+          <div class="mockup-body">
+            <div style="display:flex;flex-direction:column;min-height:280px;background:#1e1e2e">
+              <div style="flex:1;display:flex;align-items:center;justify-content:center;position:relative">
+                <div style="background:#11111b;padding:20px 30px;border-radius:8px;font-size:13px;color:#cdd6f4;max-width:500px">
+                  <h4 style="color:#89b4fa;margin-bottom:12px">README</h4>
+                  <h5 style="color:#a6adc8;margin:8px 0">简介</h5>
+                  <p style="font-size:11px">跨平台 Markdown 编辑器</p>
+                  <h5 style="color:#a6adc8;margin:8px 0">功能</h5>
+                  <p style="font-size:11px"><span style="color:#a6e3a1">✓</span> 编辑 <span style="color:#a6e3a1">✓</span> 预览 <span style="color:#a6e3a1">✓</span> 对比</p>
+                </div>
+              </div>
+              <div style="display:flex;justify-content:space-between;padding:4px 12px;background:#181825;border-top:1px solid #313244;font-size:10px;color:#6c7086">
+                <span>即时渲染模式</span>
+                <span>Ctrl+Shift+P 切换模式 | Ctrl+E 纯编辑 | Ctrl+R 分栏</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

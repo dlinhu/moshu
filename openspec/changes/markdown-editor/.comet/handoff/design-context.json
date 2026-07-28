@@ -1,0 +1,13 @@
+{
+  "change": "markdown-editor",
+  "phase": "design",
+  "mode": "compact",
+  "canonical_spec": "openspec",
+  "generated_by": "comet-handoff.sh",
+  "context_hash": "handoff-v1",
+  "files": [
+    { "path": "openspec/changes/markdown-editor/proposal.md", "sha256": "2B1F07016336436AC63EE6699CF99DCFC010E9E7A3D23A018373E81C9A0D29FA" },
+    { "path": "openspec/changes/markdown-editor/design.md", "sha256": "E2CA8E47F0B144077F4D68CCBB76C321F83170666935F29B442024BBEE1D8D0B" },
+    { "path": "openspec/changes/markdown-editor/tasks.md", "sha256": "2DEA9EDE47AE33E0EB60C57D4547E249593A96D003E077FB8B463DF4BEBCFFD4" }
+  ]
+}
