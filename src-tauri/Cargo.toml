@@ -1,10 +1,10 @@
 [package]
-name = "app"
-version = "0.1.0"
-description = "A Tauri App"
-authors = ["you"]
-license = ""
-repository = ""
+name = "moshu"
+version = "1.0.0"
+description = "墨书 - 一款现代化的跨平台 Markdown 编辑器"
+authors = ["dlinhu <dlinhu@163.com>"]
+license = "MIT"
+repository = "https://github.com/dlinhu/moshu"
 edition = "2021"
 rust-version = "1.77.2"
 

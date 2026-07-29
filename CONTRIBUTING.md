@@ -1,6 +1,6 @@
-# Contributing to MD Editor
+# Contributing to 墨书 MoShu
 
-感谢你考虑为 MD Editor 做贡献！
+感谢你考虑为 墨书 做贡献！
 
 ## 📋 目录
 
@@ -22,7 +22,7 @@
 
 ### 报告 Bug
 
-如果你发现了 Bug，请创建 [Issue](https://github.com/your-username/md-editor/issues)，包含：
+如果你发现了 Bug，请创建 [Issue](https://github.com/dlinhu/moshu/issues)，包含：
 
 1. **问题描述** - 清晰简洁地描述问题
 2. **复现步骤** - 如何复现该问题
@@ -33,7 +33,7 @@
 
 ### 建议新功能
 
-如果你有新功能建议，请创建 [Issue](https://github.com/your-username/md-editor/issues)，包含：
+如果你有新功能建议，请创建 [Issue](https://github.com/dlinhu/moshu/issues)，包含：
 
 1. **功能描述** - 详细描述你想要的功能
 2. **使用场景** - 为什么需要这个功能
@@ -53,8 +53,8 @@
 
 ```bash
 # 克隆仓库
-git clone https://github.com/your-username/md-editor.git
-cd md-editor
+git clone https://github.com/dlinhu/moshu.git
+cd moshu
 
 # 安装依赖
 npm install
@@ -169,6 +169,6 @@ Closes #123
 
 感谢所有贡献者的付出！
 
-<a href="https://github.com/your-username/md-editor/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=your-username/md-editor" />
+<a href="https://github.com/dlinhu/moshu/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=dlinhu/moshu" />
 </a>

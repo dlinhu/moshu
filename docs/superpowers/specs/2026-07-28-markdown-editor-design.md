@@ -4,7 +4,7 @@ role: technical-design
 canonical_spec: openspec
 ---
 
-# Markdown Editor — Technical Design
+# 墨书 MoShu — Technical Design
 
 ## 概述
 
@@ -57,7 +57,7 @@ React 组件 ←→ Zustand Store ←→ IndexedDB (idb)
 ## 数据库 Schema (IndexedDB)
 
 ```
-database: md-editor-db (v1)
+database: moshu-db (v1)
 
 objectStore: documents  { keyPath: id }
   id, title, content, folderId, createdAt, updatedAt, isDraft, sortOrder

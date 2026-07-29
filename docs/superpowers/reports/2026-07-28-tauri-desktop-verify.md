@@ -17,7 +17,7 @@
 
 ## 构建产物
 
-- 安装程序：`D:\md\src-tauri\target\release\bundle\nsis\MD Editor_1.0.0_x64-setup.exe`
+- 安装程序：`D:\md\src-tauri\target\release\bundle\nsis\墨书_1.0.0_x64-setup.exe`
 - 可执行文件：`D:\md\src-tauri\target\release\app.exe`
 
 ## 使用方法

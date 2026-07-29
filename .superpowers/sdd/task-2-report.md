@@ -11,7 +11,7 @@
 - ✅ 更新 `src/test/setup.ts` 配置
 
 ### 2. 数据库结构
-- **数据库名称**: `md-editor-db`
+- **数据库名称**: `moshu-db`
 - **版本**: 1
 - **ObjectStores**:
   - `documents`: 包含索引 `by-folderId`, `by-updatedAt`

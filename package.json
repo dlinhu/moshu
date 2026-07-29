@@ -1,8 +1,17 @@
 {
-  "name": "md-editor",
-  "private": true,
-  "version": "0.0.0",
-  "type": "module",
+  "name": "moshu",
+  "version": "1.0.0",
+  "description": "墨书 - 一款现代化的跨平台 Markdown 编辑器",
+  "author": "dlinhu <dlinhu@163.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dlinhu/moshu.git"
+  },
+  "bugs": {
+    "url": "https://github.com/dlinhu/moshu/issues"
+  },
+  "homepage": "https://github.com/dlinhu/moshu#readme",
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",

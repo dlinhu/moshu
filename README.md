@@ -1,4 +1,4 @@
-# MD Editor
+# 墨书 MoShu
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![React](https://img.shields.io/badge/React-18-blue.svg)](https://reactjs.org/)
@@ -51,8 +51,8 @@
 
 ```bash
 # 克隆仓库
-git clone https://github.com/your-username/md-editor.git
-cd md-editor
+git clone https://github.com/dlinhu/moshu.git
+cd moshu
 
 # 安装依赖
 npm install
@@ -125,7 +125,7 @@ npm run tauri:build
 ## 📁 项目结构
 
 ```
-md-editor/
+moshu/
 ├── src/                    # 源代码
 │   ├── components/         # React 组件
 │   │   ├── dialogs/        # 对话框组件
@@ -199,8 +199,8 @@ npm run build
 
 ## 📮 联系方式
 
-如有问题或建议，请提交 [Issue](https://github.com/your-username/md-editor/issues)。
+如有问题或建议，请提交 [Issue](https://github.com/dlinhu/moshu/issues)。
 
 ---
 
-<p align="center">Made with ❤️ by <a href="https://github.com/your-username">Your Name</a></p>
+<p align="center">Made with ❤️ by <a href="https://github.com/dlinhu">dlinhu</a></p>

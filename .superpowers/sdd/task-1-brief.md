@@ -1,4 +1,4 @@
-﻿### Task 1: 项目脚手架与基础设施
+### Task 1: 项目脚手架与基础设施
 
 **Files:**
 - Create: `package.json`, `tsconfig.json`, `tsconfig.node.json`, `vite.config.ts`, `index.html`, `src/main.tsx`, `src/App.tsx`, `src/types/index.ts`, `src/styles/globals.css`
@@ -9,7 +9,7 @@
 - [ ] **Step 1: 初始化 Vite + React + TypeScript 项目**
 
 ```bash
-npm create vite@latest md-editor -- --template react-ts
+npm create vite@latest moshu -- --template react-ts
 # 交互式选择时会自动创建，但我们直接使用已有目录 d:\md
 cd d:\md
 npm create vite@latest . -- --template react-ts

@@ -19,7 +19,7 @@ base-ref: N/A (not a git repository)
 ## 文件结构总览
 
 ```
-md-editor/
+moshu/
 ├── index.html
 ├── package.json
 ├── tsconfig.json
@@ -108,7 +108,7 @@ md-editor/
 - [x] **Step 1: 初始化 Vite + React + TypeScript 项目**
 
 ```bash
-npm create vite@latest md-editor -- --template react-ts
+npm create vite@latest moshu -- --template react-ts
 # 交互式选择时会自动创建，但我们直接使用已有目录 d:\md
 cd d:\md
 npm create vite@latest . -- --template react-ts
@@ -302,7 +302,7 @@ import { ErrorBoundary } from './components/common/ErrorBoundary';
 function App() {
   return (
     <ErrorBoundary>
-      <div>Markdown Editor</div>
+      <div>墨书 MoShu</div>
     </ErrorBoundary>
   );
 }
@@ -356,7 +356,7 @@ Run:
 npm run dev
 ```
 
-Expected: Vite 开发服务器启动, 浏览器打开看到 "Markdown Editor" 文字
+Expected: Vite 开发服务器启动, 浏览器打开看到 "墨书 MoShu" 文字
 
 ---
 
@@ -476,7 +476,7 @@ let dbInstance: IDBPDatabase<MDEditorDB> | null = null;
 export async function initDB(): Promise<IDBPDatabase<MDEditorDB>> {
   if (dbInstance) return dbInstance;
 
-  dbInstance = await openDB<MDEditorDB>('md-editor-db', 1, {
+  dbInstance = await openDB<MDEditorDB>('moshu-db', 1, {
     upgrade(db) {
       const docStore = db.createObjectStore('documents', { keyPath: 'id' });
       docStore.createIndex('by-folderId', 'folderId');

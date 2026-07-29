@@ -41,9 +41,9 @@
 
 ```json
 {
-  "productName": "MD Editor",
+  "productName": "墨书",
   "version": "1.0.0",
-  "identifier": "com.md-editor.app",
+  "identifier": "com.moshu.app",
   "build": {
     "frontendDist": "../dist",
     "devUrl": "http://localhost:5173"
@@ -56,7 +56,7 @@
   "app": {
     "windows": [
       {
-        "title": "MD Editor",
+        "title": "墨书",
         "width": 1200,
         "height": 800,
         "resizable": true,
