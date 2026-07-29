@@ -24,7 +24,7 @@ export function Layout() {
             flex: 1,
             display: 'flex',
             flexDirection: 'column',
-            overflow: 'hidden',
+            overflow: 'auto',
           }}
         >
           <TabBar />
