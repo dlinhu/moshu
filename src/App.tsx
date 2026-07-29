@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ErrorBoundary } from './components/common/ErrorBoundary';
 import { Layout } from './components/layout/Layout';
+import { DiffView } from './components/diff/DiffView';
 import { useUIStore } from './store/uiStore';
 import { initDB } from './db';
 
@@ -35,6 +36,7 @@ function App() {
   return (
     <ErrorBoundary>
       <Layout />
+      <DiffView />
     </ErrorBoundary>
   );
 }

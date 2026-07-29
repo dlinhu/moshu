@@ -6,10 +6,10 @@
 
 ---
 
-## Task 1-6 ✅
+## Task 1-7 ✅
 
 ---
 
-## Task 7: 文件树侧边栏 + 标签页 + 布局
+## Task 8: Diff 对比组件
 - Status: implementing
 - Assigned: 2026-07-28

@@ -24,7 +24,7 @@ export const useDiffStore = create<DiffState>((set) => ({
   targetDocumentId: null,
   sourceContent: '',
   targetContent: '',
-  diffMode: 'unified',
+  diffMode: 'text',
   isOpen: false,
 
   setSourceDocument: (id, content) =>
@@ -42,7 +42,7 @@ export const useDiffStore = create<DiffState>((set) => ({
       targetDocumentId: null,
       sourceContent: '',
       targetContent: '',
-      diffMode: 'unified',
+      diffMode: 'text',
       isOpen: false,
     }),
 }));

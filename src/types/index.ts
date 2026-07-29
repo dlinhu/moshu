@@ -30,7 +30,7 @@ export interface Settings {
 
 export type EditorMode = 'split' | 'wysiwyg' | 'edit-only' | 'preview-only';
 
-export type DiffMode = 'unified' | 'split';
+export type DiffMode = 'text' | 'visual';
 
 export type Theme = 'light' | 'dark';
 
