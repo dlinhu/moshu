@@ -50,7 +50,7 @@ export function OutlineView({ content }: OutlineViewProps) {
   }
 
   return (
-    <div style={{ padding: '8px 0' }}>
+    <div style={{ padding: '8px 0', height: '100%', overflow: 'auto' }}>
       {headings.map((heading, index) => (
         <div
           key={index}
