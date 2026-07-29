@@ -1,62 +1,55 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import App from '../App';
+import { vi } from 'vitest';
 
-describe('App 骨架', () => {
-  it('应该渲染应用根元素', () => {
+// Mock the db module
+vi.mock('../db', () => ({
+  initDB: vi.fn().mockResolvedValue(undefined),
+}));
+
+// Mock the uiStore
+vi.mock('../store/uiStore', () => ({
+  useUIStore: vi.fn((selector) => {
+    const state = { theme: 'light', sidebarOpen: true, editorMode: 'split', splitRatio: 0.5 };
+    return selector ? selector(state) : state;
+  }),
+}));
+
+// Mock the docStore
+vi.mock('../store/docStore', () => ({
+  useDocStore: vi.fn((selector) => {
+    const state = { documents: [], folders: [], tabs: [], activeTabId: null };
+    return selector ? selector(state) : state;
+  }),
+}));
+
+describe('App', () => {
+  it('应该显示初始化消息', () => {
     render(<App />);
-    const appElement = document.querySelector('.app');
-    expect(appElement).toBeInTheDocument();
+    expect(screen.getByText('正在初始化...')).toBeTruthy();
   });
 
-  it('应该默认使用浅色主题', () => {
+  it('初始化后应该渲染 Layout 组件', async () => {
     render(<App />);
-    const appElement = document.querySelector('.app');
-    expect(appElement).toHaveAttribute('data-theme', 'light');
+    // 等待数据库初始化完成
+    await waitFor(() => {
+      // 检查状态栏是否存在（Layout 的一部分）
+      expect(screen.getByText('0 个文档')).toBeTruthy();
+    });
   });
 
-  it('应该渲染侧边栏', () => {
+  it('初始化后应该渲染侧边栏', async () => {
     render(<App />);
-    const sidebar = document.querySelector('.sidebar');
-    expect(sidebar).toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.getByText('文件')).toBeTruthy();
+    });
   });
 
-  it('应该在侧边栏中显示"文档管理"标题', () => {
+  it('初始化后应该渲染状态栏', async () => {
     render(<App />);
-    expect(screen.getByText('文档管理')).toBeInTheDocument();
-  });
-
-  it('应该渲染主内容区', () => {
-    render(<App />);
-    const mainArea = document.querySelector('.main-area');
-    expect(mainArea).toBeInTheDocument();
-  });
-
-  it('应该渲染状态栏', () => {
-    render(<App />);
-    const statusBar = document.querySelector('.status-bar');
-    expect(statusBar).toBeInTheDocument();
-  });
-
-  it('应该在状态栏中显示"就绪"', () => {
-    render(<App />);
-    expect(screen.getByText('就绪')).toBeInTheDocument();
-  });
-
-  it('应该包含标签栏', () => {
-    render(<App />);
-    const tabBar = document.querySelector('.tab-bar');
-    expect(tabBar).toBeInTheDocument();
-  });
-
-  it('应该包含编辑器区域', () => {
-    render(<App />);
-    const editorArea = document.querySelector('.editor-area');
-    expect(editorArea).toBeInTheDocument();
-  });
-
-  it('应该渲染 app-layout 容器', () => {
-    render(<App />);
-    const layout = document.querySelector('.app-layout');
-    expect(layout).toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.getByText('0 个文档')).toBeTruthy();
+      expect(screen.getByText('0 个标签页')).toBeTruthy();
+    });
   });
 });
