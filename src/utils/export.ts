@@ -55,6 +55,63 @@ export function exportPDF(): void {
   window.print();
 }
 
+export async function exportWord(content: string, filename: string): Promise<void> {
+  const { Document, Packer, Paragraph, TextRun, HeadingLevel } = await import('docx');
+
+  // 解析 Markdown 为段落
+  const lines = content.split('\n');
+  const paragraphs: InstanceType<typeof Paragraph>[] = [];
+
+  lines.forEach((line) => {
+    // 标题
+    const headingMatch = line.match(/^(#{1,6})\s+(.+)$/);
+    if (headingMatch) {
+      const level = headingMatch[1].length;
+      const text = headingMatch[2];
+      paragraphs.push(
+        new Paragraph({
+          text,
+          heading: HeadingLevel[`HEADING_${Math.min(level, 6)}` as keyof typeof HeadingLevel],
+        })
+      );
+      return;
+    }
+
+    // 普通段落
+    paragraphs.push(
+      new Paragraph({
+        children: [new TextRun(line || ' ')],
+      })
+    );
+  });
+
+  const doc = new Document({
+    sections: [{ properties: {}, children: paragraphs }],
+  });
+
+  const blob = await Packer.toBlob(doc);
+  downloadBlob(blob, filename.endsWith('.docx') ? filename : `${filename}.docx`);
+}
+
+export async function exportPNG(filename: string): Promise<void> {
+  const { toPng } = await import('html-to-image');
+  const mdBody = document.querySelector('.markdown-body');
+
+  if (!mdBody) {
+    throw new Error('未找到预览内容');
+  }
+
+  const dataUrl = await toPng(mdBody as HTMLElement, {
+    quality: 1,
+    pixelRatio: 2,
+  });
+
+  const link = document.createElement('a');
+  link.download = filename.endsWith('.png') ? filename : `${filename}.png`;
+  link.href = dataUrl;
+  link.click();
+}
+
 function downloadBlob(blob: Blob, filename: string): void {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');

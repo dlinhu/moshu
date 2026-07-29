@@ -41,12 +41,25 @@ export function MarkdownEditor({ value, onChange, placeholder }: MarkdownEditorP
       }
     };
 
+    const handleScrollToLine = (e: CustomEvent<{ line: number }>) => {
+      const view = editorRef.current?.view;
+      if (view) {
+        const line = e.detail.line;
+        const pos = view.state.doc.line(line + 1)?.from ?? 0;
+        view.dispatch({
+          effects: EditorView.scrollIntoView(pos, { y: 'center' }),
+        });
+      }
+    };
+
     window.addEventListener('editor-undo', handleUndo);
     window.addEventListener('editor-redo', handleRedo);
+    window.addEventListener('editor-scroll-to-line', handleScrollToLine as EventListener);
 
     return () => {
       window.removeEventListener('editor-undo', handleUndo);
       window.removeEventListener('editor-redo', handleRedo);
+      window.removeEventListener('editor-scroll-to-line', handleScrollToLine as EventListener);
     };
   }, []);
 

@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { exportMarkdown, exportHTML, exportPDF } from '../../utils/export';
+import { exportMarkdown, exportHTML, exportPDF, exportWord, exportPNG } from '../../utils/export';
 
 interface ExportDialogProps {
   content: string;
@@ -40,6 +40,16 @@ export function ExportDialog({ content, title, onClose }: ExportDialogProps) {
 
   const handleExportPDF = () => {
     exportPDF();
+    onClose();
+  };
+
+  const handleExportWord = async () => {
+    await exportWord(content, title);
+    onClose();
+  };
+
+  const handleExportPNG = async () => {
+    await exportPNG(title);
     onClose();
   };
 
@@ -124,6 +134,36 @@ export function ExportDialog({ content, title, onClose }: ExportDialogProps) {
             }}
           >
             🖨️ PDF (打印)
+          </button>
+          <button
+            onClick={handleExportWord}
+            style={{
+              padding: '10px 16px',
+              background: 'var(--bg-secondary)',
+              border: '1px solid var(--border-color)',
+              borderRadius: '6px',
+              cursor: 'pointer',
+              fontSize: '14px',
+              color: 'var(--text-primary)',
+              textAlign: 'left',
+            }}
+          >
+            📝 Word (.docx)
+          </button>
+          <button
+            onClick={handleExportPNG}
+            style={{
+              padding: '10px 16px',
+              background: 'var(--bg-secondary)',
+              border: '1px solid var(--border-color)',
+              borderRadius: '6px',
+              cursor: 'pointer',
+              fontSize: '14px',
+              color: 'var(--text-primary)',
+              textAlign: 'left',
+            }}
+          >
+            🖼️ PNG 图片
           </button>
         </div>
         <div style={{ marginTop: '16px', textAlign: 'right' }}>

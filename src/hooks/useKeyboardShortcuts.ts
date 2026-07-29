@@ -132,6 +132,23 @@ export function useKeyboardShortcuts() {
           setTheme(theme === 'light' ? 'dark' : 'light');
         },
       },
+      // 搜索
+      {
+        key: 'f',
+        ctrl: true,
+        shift: true,
+        action: () => {
+          window.dispatchEvent(new CustomEvent('toggle-search-panel'));
+        },
+      },
+      // 快捷键面板
+      {
+        key: '/',
+        ctrl: true,
+        action: () => {
+          window.dispatchEvent(new CustomEvent('toggle-shortcut-panel'));
+        },
+      },
     ];
 
     const handleKeyDown = (e: KeyboardEvent) => {

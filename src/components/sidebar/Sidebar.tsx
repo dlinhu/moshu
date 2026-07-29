@@ -1,6 +1,7 @@
 import { useState, useCallback } from 'react';
 import { FileTree } from './FileTree';
 import { ContextMenu } from './ContextMenu';
+import { OutlineView } from './OutlineView';
 import { useDocStore } from '../../store/docStore';
 
 interface ContextMenuState {
@@ -15,6 +16,7 @@ export function Sidebar() {
   const [menu, setMenu] = useState<ContextMenuState>({
     visible: false, x: 0, y: 0, type: null, id: null,
   });
+  const [activeTab, setActiveTab] = useState<'files' | 'outline'>('files');
   const addDocument = useDocStore((s) => s.addDocument);
   const openTab = useDocStore((s) => s.openTab);
   const removeDocument = useDocStore((s) => s.removeDocument);
@@ -22,6 +24,10 @@ export function Sidebar() {
   const removeFolder = useDocStore((s) => s.removeFolder);
   const updateFolder = useDocStore((s) => s.updateFolder);
   const updateDocument = useDocStore((s) => s.updateDocument);
+  const documents = useDocStore((s) => s.documents);
+  const activeTabId = useDocStore((s) => s.activeTabId);
+
+  const activeDoc = documents.find((d) => d.id === activeTabId);
 
   const handleContextMenu = useCallback(
     (e: React.MouseEvent, type: 'folder' | 'document', id: string) => {
@@ -94,42 +100,87 @@ export function Sidebar() {
     >
       <div
         style={{
-          padding: '8px 12px',
-          fontWeight: 600,
-          fontSize: '11px',
-          textTransform: 'uppercase',
-          letterSpacing: '0.05em',
-          color: 'var(--text-secondary)',
-          borderBottom: '1px solid var(--border-color)',
           display: 'flex',
-          justifyContent: 'space-between',
+          borderBottom: '1px solid var(--border-color)',
         }}
       >
-        <span>文件</span>
-        <span style={{ display: 'flex', gap: '8px' }}>
-          <button
-            onClick={handleNewDocument}
-            title="新建文档"
-            style={{
-              background: 'none', border: 'none', cursor: 'pointer',
-              color: 'var(--text-secondary)', fontSize: '14px',
-            }}
-          >
-            +📄
-          </button>
-          <button
-            onClick={handleNewFolder}
-            title="新建文件夹"
-            style={{
-              background: 'none', border: 'none', cursor: 'pointer',
-              color: 'var(--text-secondary)', fontSize: '14px',
-            }}
-          >
-            +📁
-          </button>
-        </span>
+        <button
+          onClick={() => setActiveTab('files')}
+          style={{
+            flex: 1,
+            padding: '8px 12px',
+            background: activeTab === 'files' ? 'var(--bg-primary)' : 'transparent',
+            border: 'none',
+            borderBottom: activeTab === 'files' ? '2px solid var(--accent-color)' : '2px solid transparent',
+            cursor: 'pointer',
+            fontSize: '12px',
+            fontWeight: 600,
+            color: activeTab === 'files' ? 'var(--text-primary)' : 'var(--text-secondary)',
+          }}
+        >
+          文件
+        </button>
+        <button
+          onClick={() => setActiveTab('outline')}
+          style={{
+            flex: 1,
+            padding: '8px 12px',
+            background: activeTab === 'outline' ? 'var(--bg-primary)' : 'transparent',
+            border: 'none',
+            borderBottom: activeTab === 'outline' ? '2px solid var(--accent-color)' : '2px solid transparent',
+            cursor: 'pointer',
+            fontSize: '12px',
+            fontWeight: 600,
+            color: activeTab === 'outline' ? 'var(--text-primary)' : 'var(--text-secondary)',
+          }}
+        >
+          大纲
+        </button>
       </div>
-      <FileTree onContextMenu={handleContextMenu} />
+      {activeTab === 'files' ? (
+        <>
+          <div
+            style={{
+              padding: '8px 12px',
+              fontWeight: 600,
+              fontSize: '11px',
+              textTransform: 'uppercase',
+              letterSpacing: '0.05em',
+              color: 'var(--text-secondary)',
+              borderBottom: '1px solid var(--border-color)',
+              display: 'flex',
+              justifyContent: 'space-between',
+            }}
+          >
+            <span>文件</span>
+            <span style={{ display: 'flex', gap: '8px' }}>
+              <button
+                onClick={handleNewDocument}
+                title="新建文档"
+                style={{
+                  background: 'none', border: 'none', cursor: 'pointer',
+                  color: 'var(--text-secondary)', fontSize: '14px',
+                }}
+              >
+                +📄
+              </button>
+              <button
+                onClick={handleNewFolder}
+                title="新建文件夹"
+                style={{
+                  background: 'none', border: 'none', cursor: 'pointer',
+                  color: 'var(--text-secondary)', fontSize: '14px',
+                }}
+              >
+                +📁
+              </button>
+            </span>
+          </div>
+          <FileTree onContextMenu={handleContextMenu} />
+        </>
+      ) : (
+        <OutlineView content={activeDoc?.content || ''} />
+      )}
       {menu.visible && (
         <ContextMenu
           x={menu.x}
