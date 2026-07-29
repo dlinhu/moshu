@@ -48,7 +48,7 @@ export function EditorArea() {
     return (
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
         <EditorToolbar onInsert={handleInsert} />
-        <div style={{ flex: 1 }}>
+        <div style={{ flex: 1, height: 0, minHeight: 0 }}>
           <MarkdownEditor value={activeDoc.content} onChange={handleChange} />
         </div>
       </div>
@@ -67,7 +67,7 @@ export function EditorArea() {
     return (
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
         <EditorToolbar onInsert={handleInsert} />
-        <div style={{ flex: 1 }}>
+        <div style={{ flex: 1, height: 0, minHeight: 0 }}>
           <MarkdownEditor value={activeDoc.content} onChange={handleChange} />
         </div>
       </div>
@@ -78,14 +78,15 @@ export function EditorArea() {
   return (
     <div style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
       <EditorToolbar onInsert={handleInsert} />
-      <div style={{ flex: 1, display: 'flex' }}>
-        <div style={{ flex: splitRatio, overflow: 'auto' }}>
+      <div style={{ flex: 1, display: 'flex', height: 0, minHeight: 0 }}>
+        <div style={{ flex: splitRatio, height: '100%', overflow: 'hidden' }}>
           <MarkdownEditor value={activeDoc.content} onChange={handleChange} />
         </div>
         <ResizeHandle onResize={setSplitRatio} />
         <div
           style={{
             flex: 1 - splitRatio,
+            height: '100%',
             overflow: 'auto',
             padding: '0 1rem',
           }}
