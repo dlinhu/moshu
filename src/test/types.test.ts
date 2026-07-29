@@ -58,10 +58,10 @@ describe('类型定义', () => {
   });
 
   it('DiffMode 应该是有效的联合类型', () => {
-    const modes: DiffMode[] = ['unified', 'split'];
+    const modes: DiffMode[] = ['text', 'visual'];
     expect(modes).toHaveLength(2);
-    expect(modes).toContain('unified');
-    expect(modes).toContain('split');
+    expect(modes).toContain('text');
+    expect(modes).toContain('visual');
   });
 
   it('Theme 应该是有效的联合类型', () => {

@@ -1,4 +1,5 @@
-import { openDB, DBSchema, IDBPDatabase } from 'idb';
+import { openDB } from 'idb';
+import type { DBSchema, IDBPDatabase } from 'idb';
 import type { Document, Folder, DocumentVersion, Settings } from '../types';
 
 interface MDEditorDB extends DBSchema {

@@ -14,8 +14,8 @@ describe('diffStore', () => {
   });
 
   it('should switch diff mode', () => {
-    useDiffStore.getState().setDiffMode('split');
-    expect(useDiffStore.getState().diffMode).toBe('split');
+    useDiffStore.getState().setDiffMode('visual');
+    expect(useDiffStore.getState().diffMode).toBe('visual');
   });
 
   it('should open and close diff view', () => {

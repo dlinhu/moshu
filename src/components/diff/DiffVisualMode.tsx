@@ -7,12 +7,7 @@ interface DiffVisualModeProps {
 }
 
 export function DiffVisualMode({ oldText, newText }: DiffVisualModeProps) {
-  const leftLines = oldText.split('\n');
-  const rightLines = newText.split('\n');
   const diff = useMemo(() => computeDiff(oldText, newText), [oldText, newText]);
-
-  const oldOnly = diff.filter((l) => l.type === 'removed');
-  const newOnly = diff.filter((l) => l.type === 'added');
 
   return (
     <div style={{ display: 'flex', flex: 1, overflow: 'auto' }}>

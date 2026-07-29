@@ -2,15 +2,25 @@ import { useEffect, useState } from 'react';
 import { ErrorBoundary } from './components/common/ErrorBoundary';
 import { Layout } from './components/layout/Layout';
 import { DiffView } from './components/diff/DiffView';
+import { DraftRecoveryDialog } from './components/dialogs/DraftRecoveryDialog';
 import { useUIStore } from './store/uiStore';
+import { useAutosave } from './hooks/useAutosave';
 import { initDB } from './db';
+import './styles/print.css';
 
 function App() {
   const [dbReady, setDbReady] = useState(false);
+  const [showDraftRecovery, setShowDraftRecovery] = useState(false);
   const theme = useUIStore((s) => s.theme);
 
+  useAutosave();
+
   useEffect(() => {
-    initDB().then(() => setDbReady(true));
+    initDB().then(() => {
+      setDbReady(true);
+      // 数据库初始化后检查是否有草稿
+      setShowDraftRecovery(true);
+    });
   }, []);
 
   useEffect(() => {
@@ -37,6 +47,9 @@ function App() {
     <ErrorBoundary>
       <Layout />
       <DiffView />
+      {showDraftRecovery && (
+        <DraftRecoveryDialog onClose={() => setShowDraftRecovery(false)} />
+      )}
     </ErrorBoundary>
   );
 }

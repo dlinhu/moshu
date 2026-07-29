@@ -1,4 +1,5 @@
-import { diffLines, Change } from 'diff';
+import { diffLines } from 'diff';
+import type { Change } from 'diff';
 
 export type DiffLine = {
   type: 'added' | 'removed' | 'unchanged';

@@ -1,0 +1,91 @@
+/* Print styles for PDF export */
+
+@media print {
+  /* Hide all UI elements */
+  body > *:not(.app-root) {
+    display: none !important;
+  }
+
+  /* Hide all app elements except preview */
+  .app-root > *:not(.preview-container) {
+    display: none !important;
+  }
+
+  /* Hide editor sidebar and toolbar */
+  .sidebar,
+  .editor-toolbar,
+  .editor-container,
+  .tab-bar,
+  .status-bar,
+  .diff-view {
+    display: none !important;
+  }
+
+  /* Show only the markdown preview */
+  .preview-container,
+  .markdown-body {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 20px !important;
+    background: white !important;
+    color: black !important;
+  }
+
+  /* Ensure proper page breaks */
+  .markdown-body {
+    page-break-inside: avoid;
+  }
+
+  .markdown-body h1,
+  .markdown-body h2,
+  .markdown-body h3 {
+    page-break-after: avoid;
+  }
+
+  .markdown-body img,
+  .markdown-body table,
+  .markdown-body pre {
+    page-break-inside: avoid;
+  }
+
+  /* Reset styles for print */
+  .markdown-body pre {
+    background: #f5f5f5 !important;
+    border: 1px solid #ddd !important;
+  }
+
+  .markdown-body code {
+    background: #f5f5f5 !important;
+  }
+
+  .markdown-body a {
+    color: #0066cc !important;
+    text-decoration: underline !important;
+  }
+
+  /* Ensure images fit within page */
+  .markdown-body img {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+
+  /* Table styling */
+  .markdown-body table {
+    border-collapse: collapse !important;
+    width: 100% !important;
+  }
+
+  .markdown-body th,
+  .markdown-body td {
+    border: 1px solid #ddd !important;
+    padding: 8px !important;
+  }
+
+  /* Code block styling */
+  .markdown-body pre {
+    overflow-wrap: break-word !important;
+    white-space: pre-wrap !important;
+  }
+}

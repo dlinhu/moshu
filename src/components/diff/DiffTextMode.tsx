@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
-import { computeDiff, DiffLine } from '../../utils/diff';
+import { computeDiff } from '../../utils/diff';
+import type { DiffLine } from '../../utils/diff';
 
 interface DiffTextModeProps {
   oldText: string;
