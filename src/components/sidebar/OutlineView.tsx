@@ -29,9 +29,11 @@ export function OutlineView({ content }: OutlineViewProps) {
     return result;
   }, [content]);
 
-  const handleHeadingClick = (line: number) => {
+  const handleHeadingClick = (heading: Heading, index: number) => {
     window.dispatchEvent(
-      new CustomEvent('editor-scroll-to-line', { detail: { line } })
+      new CustomEvent('editor-scroll-to-line', { 
+        detail: { line: heading.line, headingIndex: index } 
+      })
     );
   };
 
@@ -54,7 +56,7 @@ export function OutlineView({ content }: OutlineViewProps) {
       {headings.map((heading, index) => (
         <div
           key={index}
-          onClick={() => handleHeadingClick(heading.line)}
+          onClick={() => handleHeadingClick(heading, index)}
           style={{
             padding: '6px 12px',
             paddingLeft: `${12 + (heading.level - 1) * 12}px`,

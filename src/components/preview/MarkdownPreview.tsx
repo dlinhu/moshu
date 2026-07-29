@@ -50,15 +50,15 @@ export function MarkdownPreview({ content }: MarkdownPreviewProps) {
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const handleScrollToLine = (e: CustomEvent<{ line: number }>) => {
+    const handleScrollToLine = (e: CustomEvent<{ line: number; headingIndex?: number }>) => {
       if (!containerRef.current) return;
 
       // 查找所有标题元素
       const headings = containerRef.current.querySelectorAll('h1, h2, h3, h4, h5, h6');
       if (headings.length === 0) return;
 
-      // 简单方案：滚动到第 N 个标题
-      const index = e.detail.line;
+      // 使用标题索引滚动
+      const index = e.detail.headingIndex ?? e.detail.line;
       if (index >= 0 && index < headings.length) {
         headings[index].scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
