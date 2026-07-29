@@ -12,8 +12,9 @@ export function Layout() {
       style={{
         display: 'flex',
         flexDirection: 'column',
-        height: '100vh',
+        height: 'calc(100vh - 30px)',
         overflow: 'hidden',
+        marginTop: '30px',
       }}
     >
       <div style={{ display: 'flex', flex: 1, overflow: 'hidden' }}>

@@ -3,10 +3,13 @@ import { ErrorBoundary } from './components/common/ErrorBoundary';
 import { Layout } from './components/layout/Layout';
 import { DiffView } from './components/diff/DiffView';
 import { DraftRecoveryDialog } from './components/dialogs/DraftRecoveryDialog';
+import { MenuBar } from './components/menu/MenuBar';
 import { useUIStore } from './store/uiStore';
 import { useAutosave } from './hooks/useAutosave';
+import { useKeyboardShortcuts } from './hooks/useKeyboardShortcuts';
 import { initDB } from './db';
 import './styles/print.css';
+import './styles/menu.css';
 
 function App() {
   const [dbReady, setDbReady] = useState(false);
@@ -14,6 +17,7 @@ function App() {
   const theme = useUIStore((s) => s.theme);
 
   useAutosave();
+  useKeyboardShortcuts();
 
   useEffect(() => {
     initDB().then(() => {
@@ -45,6 +49,7 @@ function App() {
 
   return (
     <ErrorBoundary>
+      <MenuBar />
       <Layout />
       <DiffView />
       {showDraftRecovery && (

@@ -5,6 +5,8 @@ import { vi } from 'vitest';
 // Mock the db module
 vi.mock('../db', () => ({
   initDB: vi.fn().mockResolvedValue(undefined),
+  getAllDocuments: vi.fn().mockResolvedValue([]),
+  getAllFolders: vi.fn().mockResolvedValue([]),
 }));
 
 // Mock the uiStore
@@ -41,7 +43,8 @@ describe('App', () => {
   it('初始化后应该渲染侧边栏', async () => {
     render(<App />);
     await waitFor(() => {
-      expect(screen.getByText('文件')).toBeTruthy();
+      // 检查侧边栏中的 "文件" 标题（在侧边栏标题栏中）
+      expect(screen.getByTitle('新建文档')).toBeTruthy();
     });
   });
 
