@@ -16,6 +16,7 @@ export function Sidebar() {
     visible: false, x: 0, y: 0, type: null, id: null,
   });
   const addDocument = useDocStore((s) => s.addDocument);
+  const openTab = useDocStore((s) => s.openTab);
   const removeDocument = useDocStore((s) => s.removeDocument);
   const addFolder = useDocStore((s) => s.addFolder);
   const removeFolder = useDocStore((s) => s.removeFolder);
@@ -36,6 +37,7 @@ export function Sidebar() {
       id, title: '新文档', content: '', folderId: null,
       createdAt: Date.now(), updatedAt: Date.now(), isDraft: false, sortOrder: 0,
     });
+    openTab(id);
   };
 
   const handleNewFolder = () => {

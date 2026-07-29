@@ -6,10 +6,10 @@
 
 ---
 
-## Task 1-7 ✅
+## Task 1-9 ✅
 
 ---
 
-## Task 8: Diff 对比组件
+## Task 10: E2E 测试与优化
 - Status: implementing
 - Assigned: 2026-07-28
