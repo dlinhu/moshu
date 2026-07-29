@@ -17,7 +17,7 @@ interface MarkdownPreviewProps {
 mermaid.initialize({
   startOnLoad: false,
   theme: 'default',
-  securityLevel: 'loose',
+  securityLevel: 'strict',
 });
 
 function MermaidRenderer({ content }: { content: string }) {

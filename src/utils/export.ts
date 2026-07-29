@@ -3,12 +3,29 @@ export function exportMarkdown(content: string, filename: string): void {
   downloadBlob(blob, filename.endsWith('.md') ? filename : `${filename}.md`);
 }
 
+/**
+ * 基本的 HTML 清理，移除 script 标签和事件处理器
+ * 注意：这是一个基本防护，导出内容来自用户自己的 Markdown，
+ * 主要防止意外注入，不是完整的 HTML 净化方案
+ */
+function sanitizeHTML(html: string): string {
+  // 移除 script 标签及其内容
+  let sanitized = html.replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '');
+  // 移除事件处理器属性 (onclick, onerror, onload 等)
+  sanitized = sanitized.replace(/\s*on\w+\s*=\s*["'][^"']*["']/gi, '');
+  sanitized = sanitized.replace(/\s*on\w+\s*=\s*[^\s>]+/gi, '');
+  return sanitized;
+}
+
 export function exportHTML(content: string, filename: string): void {
   // Build complete HTML page with inline styles
   const mdBody = document.querySelector('.markdown-body');
-  const html = mdBody
+  const rawHtml = mdBody
     ? mdBody.outerHTML
     : `<div class="markdown-body">${content}</div>`;
+
+  // 清理 HTML 内容，移除潜在的恶意脚本
+  const html = sanitizeHTML(rawHtml);
 
   const fullHTML = `<!DOCTYPE html>
 <html lang="zh-CN">
