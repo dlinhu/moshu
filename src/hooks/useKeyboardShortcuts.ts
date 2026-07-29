@@ -13,7 +13,7 @@ interface KeyboardShortcut {
 
 export function useKeyboardShortcuts() {
   const { documents, activeTabId, addDocument, openTab } = useDocStore();
-  const { toggleSidebar, setTheme, theme } = useUIStore();
+  const { toggleSidebar, setTheme, theme, toggleReadingMode } = useUIStore();
 
   const activeDoc = documents.find((d) => d.id === activeTabId);
 
@@ -149,6 +149,15 @@ export function useKeyboardShortcuts() {
           window.dispatchEvent(new CustomEvent('toggle-shortcut-panel'));
         },
       },
+      // 阅读模式
+      {
+        key: 'r',
+        ctrl: true,
+        shift: true,
+        action: () => {
+          toggleReadingMode();
+        },
+      },
     ];
 
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -175,5 +184,5 @@ export function useKeyboardShortcuts() {
 
     document.addEventListener('keydown', handleKeyDown);
     return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [activeDoc, addDocument, openTab, toggleSidebar, setTheme, theme]);
+  }, [activeDoc, addDocument, openTab, toggleSidebar, setTheme, theme, toggleReadingMode]);
 }

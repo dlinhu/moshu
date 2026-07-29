@@ -1,5 +1,6 @@
 interface EditorToolbarProps {
   onInsert: (before: string, after?: string) => void;
+  onTable?: () => void;
 }
 
 const TOOLS = [
@@ -12,9 +13,10 @@ const TOOLS = [
   { label: '•', title: '无序列表', before: '- ' },
   { label: '1.', title: '有序列表', before: '1. ' },
   { label: '>', title: '引用', before: '> ' },
+  { label: '▦', title: '表格', action: 'table' },
 ];
 
-export function EditorToolbar({ onInsert }: EditorToolbarProps) {
+export function EditorToolbar({ onInsert, onTable }: EditorToolbarProps) {
   return (
     <div
       style={{
@@ -29,7 +31,13 @@ export function EditorToolbar({ onInsert }: EditorToolbarProps) {
         <button
           key={tool.label}
           title={tool.title}
-          onClick={() => onInsert(tool.before, tool.after)}
+          onClick={() => {
+            if (tool.action === 'table') {
+              onTable?.();
+            } else {
+              onInsert(tool.before!, tool.after);
+            }
+          }}
           style={{
             padding: '4px 8px',
             border: '1px solid var(--border-color)',

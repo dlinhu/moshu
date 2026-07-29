@@ -1,0 +1,74 @@
+/* GitHub Light Theme */
+[data-theme='github-light'] {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f6f8fa;
+  --bg-sidebar: #f6f8fa;
+  --bg-tab: #f6f8fa;
+  --bg-tab-active: #ffffff;
+  --text-primary: #24292f;
+  --text-secondary: #57606a;
+  --border-color: #d0d7de;
+  --accent-color: #0969da;
+  --danger-color: #cf222e;
+  --success-color: #1a7f37;
+}
+
+/* GitHub Dark Theme */
+[data-theme='github-dark'] {
+  --bg-primary: #0d1117;
+  --bg-secondary: #161b22;
+  --bg-sidebar: #161b22;
+  --bg-tab: #21262d;
+  --bg-tab-active: #0d1117;
+  --text-primary: #c9d1d9;
+  --text-secondary: #8b949e;
+  --border-color: #30363d;
+  --accent-color: #58a6ff;
+  --danger-color: #f85149;
+  --success-color: #3fb950;
+}
+
+/* Notion Theme */
+[data-theme='notion'] {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f7f6f3;
+  --bg-sidebar: #f7f6f3;
+  --bg-tab: #ebeae6;
+  --bg-tab-active: #ffffff;
+  --text-primary: #37352f;
+  --text-secondary: #6b6b6b;
+  --border-color: #e3e2de;
+  --accent-color: #2eaadc;
+  --danger-color: #eb5757;
+  --success-color: #0f7b6c;
+}
+
+/* Bear Theme (Warm, cream-colored) */
+[data-theme='bear'] {
+  --bg-primary: #faf5e8;
+  --bg-secondary: #f5f0e3;
+  --bg-sidebar: #f5f0e3;
+  --bg-tab: #efe9db;
+  --bg-tab-active: #faf5e8;
+  --text-primary: #3a3a3a;
+  --text-secondary: #6b6b6b;
+  --border-color: #e0d8c8;
+  --accent-color: #dd5a5a;
+  --danger-color: #d44;
+  --success-color: #5a8;
+}
+
+/* Obsidian Theme (Dark purple-toned) */
+[data-theme='obsidian'] {
+  --bg-primary: #1e1e1e;
+  --bg-secondary: #252525;
+  --bg-sidebar: #202020;
+  --bg-tab: #2a2a2a;
+  --bg-tab-active: #1e1e1e;
+  --text-primary: #dcddde;
+  --text-secondary: #888;
+  --border-color: #3a3a3a;
+  --accent-color: #a88ae0;
+  --danger-color: #f04747;
+  --success-color: #43b581;
+}

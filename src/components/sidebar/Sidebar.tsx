@@ -2,6 +2,8 @@ import { useState, useCallback } from 'react';
 import { FileTree } from './FileTree';
 import { ContextMenu } from './ContextMenu';
 import { OutlineView } from './OutlineView';
+import { SnippetView } from './SnippetView';
+import { MindmapView } from './MindmapView';
 import { useDocStore } from '../../store/docStore';
 
 interface ContextMenuState {
@@ -16,7 +18,7 @@ export function Sidebar() {
   const [menu, setMenu] = useState<ContextMenuState>({
     visible: false, x: 0, y: 0, type: null, id: null,
   });
-  const [activeTab, setActiveTab] = useState<'files' | 'outline'>('files');
+  const [activeTab, setActiveTab] = useState<'files' | 'outline' | 'snippets' | 'mindmap'>('files');
   const addDocument = useDocStore((s) => s.addDocument);
   const openTab = useDocStore((s) => s.openTab);
   const removeDocument = useDocStore((s) => s.removeDocument);
@@ -28,6 +30,13 @@ export function Sidebar() {
   const activeTabId = useDocStore((s) => s.activeTabId);
 
   const activeDoc = documents.find((d) => d.id === activeTabId);
+
+  // 处理片段插入
+  const handleInsertSnippet = useCallback((content: string) => {
+    if (!activeDoc) return;
+    // 触发插入事件
+    window.dispatchEvent(new CustomEvent('insert-snippet', { detail: content }));
+  }, [activeDoc]);
 
   const handleContextMenu = useCallback(
     (e: React.MouseEvent, type: 'folder' | 'document', id: string) => {
@@ -136,6 +145,38 @@ export function Sidebar() {
         >
           大纲
         </button>
+        <button
+          onClick={() => setActiveTab('snippets')}
+          style={{
+            flex: 1,
+            padding: '8px 12px',
+            background: activeTab === 'snippets' ? 'var(--bg-primary)' : 'transparent',
+            border: 'none',
+            borderBottom: activeTab === 'snippets' ? '2px solid var(--accent-color)' : '2px solid transparent',
+            cursor: 'pointer',
+            fontSize: '12px',
+            fontWeight: 600,
+            color: activeTab === 'snippets' ? 'var(--text-primary)' : 'var(--text-secondary)',
+          }}
+        >
+          片段
+        </button>
+        <button
+          onClick={() => setActiveTab('mindmap')}
+          style={{
+            flex: 1,
+            padding: '8px 12px',
+            background: activeTab === 'mindmap' ? 'var(--bg-primary)' : 'transparent',
+            border: 'none',
+            borderBottom: activeTab === 'mindmap' ? '2px solid var(--accent-color)' : '2px solid transparent',
+            cursor: 'pointer',
+            fontSize: '12px',
+            fontWeight: 600,
+            color: activeTab === 'mindmap' ? 'var(--text-primary)' : 'var(--text-secondary)',
+          }}
+        >
+          脑图
+        </button>
       </div>
       {activeTab === 'files' ? (
         <>
@@ -178,8 +219,12 @@ export function Sidebar() {
           </div>
           <FileTree onContextMenu={handleContextMenu} />
         </>
-      ) : (
+      ) : activeTab === 'outline' ? (
         <OutlineView content={activeDoc?.content || ''} />
+      ) : activeTab === 'snippets' ? (
+        <SnippetView onInsert={handleInsertSnippet} />
+      ) : (
+        <MindmapView content={activeDoc?.content || ''} />
       )}
       {menu.visible && (
         <ContextMenu

@@ -1,6 +1,6 @@
 import { openDB } from 'idb';
 import type { DBSchema, IDBPDatabase } from 'idb';
-import type { Document, Folder, DocumentVersion, Settings } from '../types';
+import type { Document, Folder, DocumentVersion, Settings, Snippet, ImageUpload } from '../types';
 
 interface MDEditorDB extends DBSchema {
   documents: {
@@ -29,6 +29,20 @@ interface MDEditorDB extends DBSchema {
     key: string;
     value: Settings;
   };
+  snippets: {
+    key: string;
+    value: Snippet;
+    indexes: {
+      'by-category': string;
+    };
+  };
+  uploads: {
+    key: string;
+    value: ImageUpload;
+    indexes: {
+      'by-uploadedAt': number;
+    };
+  };
 }
 
 let dbInstance: IDBPDatabase<MDEditorDB> | null = null;
@@ -36,19 +50,32 @@ let dbInstance: IDBPDatabase<MDEditorDB> | null = null;
 export async function initDB(): Promise<IDBPDatabase<MDEditorDB>> {
   if (dbInstance) return dbInstance;
 
-  dbInstance = await openDB<MDEditorDB>('md-editor-db', 1, {
-    upgrade(db) {
-      const docStore = db.createObjectStore('documents', { keyPath: 'id' });
-      docStore.createIndex('by-folderId', 'folderId');
-      docStore.createIndex('by-updatedAt', 'updatedAt');
+  dbInstance = await openDB<MDEditorDB>('md-editor-db', 3, {
+    upgrade(db, oldVersion) {
+      // 版本1的表
+      if (oldVersion < 1) {
+        const docStore = db.createObjectStore('documents', { keyPath: 'id' });
+        docStore.createIndex('by-folderId', 'folderId');
+        docStore.createIndex('by-updatedAt', 'updatedAt');
 
-      const folderStore = db.createObjectStore('folders', { keyPath: 'id' });
-      folderStore.createIndex('by-parentId', 'parentId');
+        const folderStore = db.createObjectStore('folders', { keyPath: 'id' });
+        folderStore.createIndex('by-parentId', 'parentId');
 
-      const versionStore = db.createObjectStore('versions', { keyPath: 'id' });
-      versionStore.createIndex('by-documentId', 'documentId');
+        const versionStore = db.createObjectStore('versions', { keyPath: 'id' });
+        versionStore.createIndex('by-documentId', 'documentId');
 
-      db.createObjectStore('settings', { keyPath: 'key' });
+        db.createObjectStore('settings', { keyPath: 'key' });
+      }
+      // 版本2添加snippets表
+      if (oldVersion < 2) {
+        const snippetStore = db.createObjectStore('snippets', { keyPath: 'id' });
+        snippetStore.createIndex('by-category', 'category');
+      }
+      // 版本3添加uploads表
+      if (oldVersion < 3) {
+        const uploadStore = db.createObjectStore('uploads', { keyPath: 'id' });
+        uploadStore.createIndex('by-uploadedAt', 'uploadedAt');
+      }
     },
   });
 
@@ -165,4 +192,56 @@ export async function getSetting(key: string): Promise<unknown> {
 export async function setSetting(key: string, value: unknown): Promise<void> {
   const db = getDB();
   await db.put('settings', { key, value });
+}
+
+// ── Snippet CRUD ──
+
+export async function createSnippet(snippet: Snippet): Promise<void> {
+  const db = getDB();
+  await db.add('snippets', snippet);
+}
+
+export async function getSnippet(id: string): Promise<Snippet | undefined> {
+  const db = getDB();
+  return db.get('snippets', id);
+}
+
+export async function updateSnippet(id: string, changes: Partial<Snippet>): Promise<void> {
+  const db = getDB();
+  const existing = await db.get('snippets', id);
+  if (!existing) throw new Error(`Snippet ${id} not found`);
+  const updated = { ...existing, ...changes, updatedAt: Date.now() };
+  await db.put('snippets', updated);
+}
+
+export async function deleteSnippet(id: string): Promise<void> {
+  const db = getDB();
+  await db.delete('snippets', id);
+}
+
+export async function getAllSnippets(): Promise<Snippet[]> {
+  const db = getDB();
+  return db.getAll('snippets');
+}
+
+export async function getSnippetsByCategory(category: string): Promise<Snippet[]> {
+  const db = getDB();
+  return db.getAllFromIndex('snippets', 'by-category', category);
+}
+
+// ── Image Upload CRUD ──
+
+export async function saveImageUpload(upload: ImageUpload): Promise<void> {
+  const db = getDB();
+  await db.add('uploads', upload);
+}
+
+export async function getAllUploads(): Promise<ImageUpload[]> {
+  const db = getDB();
+  return db.getAll('uploads');
+}
+
+export async function deleteUpload(id: string): Promise<void> {
+  const db = getDB();
+  await db.delete('uploads', id);
 }

@@ -1,9 +1,11 @@
+import { useState } from 'react';
 import { useUIStore } from '../../store/uiStore';
 import { useDocStore } from '../../store/docStore';
 import { MarkdownEditor } from './MarkdownEditor';
 import { MarkdownPreview } from '../preview/MarkdownPreview';
 import { EditorToolbar } from './EditorToolbar';
 import { ResizeHandle } from './ResizeHandle';
+import { TableGeneratorDialog } from '../dialogs/TableGeneratorDialog';
 
 export function EditorArea() {
   const editorMode = useUIStore((s) => s.editorMode);
@@ -13,6 +15,7 @@ export function EditorArea() {
   const documents = useDocStore((s) => s.documents);
   const updateDocument = useDocStore((s) => s.updateDocument);
   const markTabDirty = useDocStore((s) => s.markTabDirty);
+  const [showTableDialog, setShowTableDialog] = useState(false);
 
   const activeDoc = documents.find((d) => d.id === activeTabId);
 
@@ -44,14 +47,25 @@ export function EditorArea() {
     handleChange(activeDoc.content + before + (after ?? ''));
   };
 
+  // 表格插入处理
+  const handleTableInsert = (table: string) => {
+    // 通过事件触发插入
+    window.dispatchEvent(new CustomEvent('insert-snippet', { detail: table + '\n' }));
+  };
+
   if (editorMode === 'edit-only') {
     return (
-      <div style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
-        <EditorToolbar onInsert={handleInsert} />
-        <div style={{ flex: 1, height: 0, minHeight: 0 }}>
-          <MarkdownEditor value={activeDoc.content} onChange={handleChange} />
+      <>
+        <div style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
+          <EditorToolbar onInsert={handleInsert} onTable={() => setShowTableDialog(true)} />
+          <div style={{ flex: 1, height: 0, minHeight: 0 }}>
+            <MarkdownEditor value={activeDoc.content} onChange={handleChange} />
+          </div>
         </div>
-      </div>
+        {showTableDialog && (
+          <TableGeneratorDialog onInsert={handleTableInsert} onClose={() => setShowTableDialog(false)} />
+        )}
+      </>
     );
   }
 
@@ -65,35 +79,45 @@ export function EditorArea() {
 
   if (editorMode === 'wysiwyg') {
     return (
-      <div style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
-        <EditorToolbar onInsert={handleInsert} />
-        <div style={{ flex: 1, height: 0, minHeight: 0 }}>
-          <MarkdownEditor value={activeDoc.content} onChange={handleChange} />
+      <>
+        <div style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
+          <EditorToolbar onInsert={handleInsert} onTable={() => setShowTableDialog(true)} />
+          <div style={{ flex: 1, height: 0, minHeight: 0 }}>
+            <MarkdownEditor value={activeDoc.content} onChange={handleChange} />
+          </div>
         </div>
-      </div>
+        {showTableDialog && (
+          <TableGeneratorDialog onInsert={handleTableInsert} onClose={() => setShowTableDialog(false)} />
+        )}
+      </>
     );
   }
 
   // split mode (default)
   return (
-    <div style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
-      <EditorToolbar onInsert={handleInsert} />
-      <div style={{ flex: 1, display: 'flex', height: 0, minHeight: 0 }}>
-        <div style={{ flex: splitRatio, height: '100%', overflow: 'hidden' }}>
-          <MarkdownEditor value={activeDoc.content} onChange={handleChange} />
-        </div>
-        <ResizeHandle onResize={setSplitRatio} />
-        <div
-          style={{
-            flex: 1 - splitRatio,
-            height: '100%',
-            overflow: 'auto',
-            padding: '0 1rem',
-          }}
-        >
-          <MarkdownPreview content={activeDoc.content} />
+    <>
+      <div style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
+        <EditorToolbar onInsert={handleInsert} onTable={() => setShowTableDialog(true)} />
+        <div style={{ flex: 1, display: 'flex', height: 0, minHeight: 0 }}>
+          <div style={{ flex: splitRatio, height: '100%', overflow: 'hidden' }}>
+            <MarkdownEditor value={activeDoc.content} onChange={handleChange} />
+          </div>
+          <ResizeHandle onResize={setSplitRatio} />
+          <div
+            style={{
+              flex: 1 - splitRatio,
+              height: '100%',
+              overflow: 'auto',
+              padding: '0 1rem',
+            }}
+          >
+            <MarkdownPreview content={activeDoc.content} />
+          </div>
         </div>
       </div>
-    </div>
+      {showTableDialog && (
+        <TableGeneratorDialog onInsert={handleTableInsert} onClose={() => setShowTableDialog(false)} />
+      )}
+    </>
   );
 }

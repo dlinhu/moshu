@@ -1,17 +1,21 @@
 import { useState } from 'react';
 import { MenuDropdown } from './MenuDropdown';
 import { MenuItem } from './MenuItem';
+import { SubMenu } from './SubMenu';
 import { Toolbar } from './Toolbar';
 import { useDocStore } from '../../store/docStore';
 import { useUIStore } from '../../store/uiStore';
 import { importMarkdownFiles } from '../../utils/import';
-import { updateDocument } from '../../db';
+import { saveVersion } from '../../db';
 import { ExportDialog } from '../dialogs/ExportDialog';
+import { VersionHistoryDialog } from '../dialogs/VersionHistoryDialog';
+import { templates } from '../../data/templates';
 
 export function MenuBar() {
   const [showExportDialog, setShowExportDialog] = useState(false);
-  const { documents, activeTabId, addDocument, openTab } = useDocStore();
-  const { toggleSidebar, setTheme, theme } = useUIStore();
+  const [showVersionHistory, setShowVersionHistory] = useState(false);
+  const { documents, activeTabId, addDocument, openTab, updateDocument } = useDocStore();
+  const { toggleSidebar, setTheme } = useUIStore();
 
   const activeDoc = documents.find((d) => d.id === activeTabId);
 
@@ -29,6 +33,28 @@ export function MenuBar() {
     addDocument(newDoc);
     openTab(newDoc.id);
   };
+
+  // 从模板新建
+  const handleNewFromTemplate = (templateId: string) => {
+    const template = templates.find((t) => t.id === templateId);
+    const newDoc = {
+      id: crypto.randomUUID(),
+      title: template?.name || '新文档',
+      content: template?.content || '',
+      folderId: null,
+      createdAt: Date.now(),
+      updatedAt: Date.now(),
+      isDraft: true,
+      sortOrder: Date.now(),
+    };
+    addDocument(newDoc);
+    openTab(newDoc.id);
+  };
+
+  const templateMenuItems = templates.map((t) => ({
+    label: t.name,
+    onClick: () => handleNewFromTemplate(t.id),
+  }));
 
   const handleOpen = async () => {
     try {
@@ -79,6 +105,25 @@ export function MenuBar() {
     setShowExportDialog(true);
   };
 
+  // 保存版本
+  const handleSaveVersion = async () => {
+    if (!activeDoc) return;
+    const version = {
+      id: crypto.randomUUID(),
+      documentId: activeDoc.id,
+      content: activeDoc.content,
+      createdAt: Date.now(),
+    };
+    await saveVersion(version);
+    alert('版本已保存');
+  };
+
+  // 恢复版本
+  const handleRestoreVersion = (content: string) => {
+    if (!activeDoc) return;
+    updateDocument(activeDoc.id, { content });
+  };
+
   const handleUndo = () => {
     window.dispatchEvent(new CustomEvent('editor-undo'));
   };
@@ -91,9 +136,16 @@ export function MenuBar() {
     toggleSidebar();
   };
 
-  const handleToggleTheme = () => {
-    setTheme(theme === 'light' ? 'dark' : 'light');
-  };
+  // 主题列表
+  const themeItems = [
+    { label: '浅色', onClick: () => setTheme('light') },
+    { label: '深色', onClick: () => setTheme('dark') },
+    { label: 'GitHub Light', onClick: () => setTheme('github-light') },
+    { label: 'GitHub Dark', onClick: () => setTheme('github-dark') },
+    { label: 'Notion', onClick: () => setTheme('notion') },
+    { label: 'Bear', onClick: () => setTheme('bear') },
+    { label: 'Obsidian', onClick: () => setTheme('obsidian') },
+  ];
 
   return (
     <>
@@ -101,9 +153,12 @@ export function MenuBar() {
         <div className="menu-bar-left">
           <MenuDropdown label="文件">
             <MenuItem label="新建" shortcut="Ctrl+N" onClick={handleNew} />
+            <SubMenu label="从模板新建" items={templateMenuItems} />
             <MenuItem label="打开" shortcut="Ctrl+O" onClick={handleOpen} />
             <MenuItem label="保存" shortcut="Ctrl+S" onClick={handleSave} />
             <MenuItem label="另存为" shortcut="Ctrl+Shift+S" onClick={handleSaveAs} />
+            <MenuItem label="保存版本" onClick={handleSaveVersion} />
+            <MenuItem label="版本历史" onClick={() => setShowVersionHistory(true)} />
             <MenuItem label="导出" shortcut="Ctrl+Shift+E" onClick={handleExport} />
           </MenuDropdown>
           <MenuDropdown label="编辑">
@@ -115,7 +170,7 @@ export function MenuBar() {
           </MenuDropdown>
           <MenuDropdown label="视图">
             <MenuItem label="切换侧边栏" shortcut="Ctrl+B" onClick={handleToggleSidebar} />
-            <MenuItem label="切换主题" shortcut="Ctrl+Shift+T" onClick={handleToggleTheme} />
+            <SubMenu label="主题" items={themeItems} />
           </MenuDropdown>
         </div>
         <Toolbar
@@ -130,6 +185,14 @@ export function MenuBar() {
           content={activeDoc.content}
           title={activeDoc.title}
           onClose={() => setShowExportDialog(false)}
+        />
+      )}
+      {showVersionHistory && activeDoc && (
+        <VersionHistoryDialog
+          documentId={activeDoc.id}
+          currentContent={activeDoc.content}
+          onRestore={handleRestoreVersion}
+          onClose={() => setShowVersionHistory(false)}
         />
       )}
     </>

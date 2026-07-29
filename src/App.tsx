@@ -8,6 +8,7 @@ import { SearchPanel } from './components/search/SearchPanel';
 import { ShortcutPanel } from './components/shortcuts/ShortcutPanel';
 import { useUIStore } from './store/uiStore';
 import { useAutosave } from './hooks/useAutosave';
+import { useAutoVersion } from './hooks/useAutoVersion';
 import { useKeyboardShortcuts } from './hooks/useKeyboardShortcuts';
 import { initDB } from './db';
 import './styles/print.css';
@@ -19,8 +20,10 @@ function App() {
   const [showSearchPanel, setShowSearchPanel] = useState(false);
   const [showShortcutPanel, setShowShortcutPanel] = useState(false);
   const theme = useUIStore((s) => s.theme);
+  const readingMode = useUIStore((s) => s.readingMode);
 
   useAutosave();
+  useAutoVersion();
   useKeyboardShortcuts();
 
   useEffect(() => {
@@ -66,7 +69,7 @@ function App() {
 
   return (
     <ErrorBoundary>
-      <MenuBar />
+      {!readingMode && <MenuBar />}
       <Layout />
       <DiffView />
       {showDraftRecovery && (
