@@ -105,7 +105,7 @@ md-editor/
 
 ---
 
-- [ ] **Step 1: 初始化 Vite + React + TypeScript 项目**
+- [x] **Step 1: 初始化 Vite + React + TypeScript 项目**
 
 ```bash
 npm create vite@latest md-editor -- --template react-ts
@@ -118,7 +118,7 @@ Expected: 创建 `package.json`、`tsconfig.json`、`vite.config.ts`、`index.ht
 
 ---
 
-- [ ] **Step 2: 安装核心依赖**
+- [x] **Step 2: 安装核心依赖**
 
 Run:
 ```bash
@@ -129,7 +129,7 @@ Expected: 所有核心依赖安装成功
 
 ---
 
-- [ ] **Step 3: 安装开发依赖**
+- [x] **Step 3: 安装开发依赖**
 
 Run:
 ```bash
@@ -140,7 +140,7 @@ Expected: 开发依赖安装成功
 
 ---
 
-- [ ] **Step 4: 配置 vite.config.ts**
+- [x] **Step 4: 配置 vite.config.ts**
 
 ```typescript
 // vite.config.ts
@@ -166,7 +166,7 @@ export default defineConfig({
 
 ---
 
-- [ ] **Step 5: 配置 tsconfig.json 路径别名**
+- [x] **Step 5: 配置 tsconfig.json 路径别名**
 
 在 `tsconfig.json` 的 `compilerOptions` 中添加：
 ```json
@@ -182,7 +182,7 @@ export default defineConfig({
 
 ---
 
-- [ ] **Step 6: 创建 TypeScript 类型定义**
+- [x] **Step 6: 创建 TypeScript 类型定义**
 
 Write `src/types/index.ts`:
 ```typescript
@@ -230,7 +230,7 @@ export interface Tab {
 
 ---
 
-- [ ] **Step 7: 创建 CSS 变量主题系统**
+- [x] **Step 7: 创建 CSS 变量主题系统**
 
 Write `src/styles/globals.css`:
 ```css
@@ -279,7 +279,7 @@ html, body, #root {
 
 ---
 
-- [ ] **Step 8: 写入入口文件**
+- [x] **Step 8: 写入入口文件**
 
 Write `src/main.tsx`:
 ```tsx
@@ -349,7 +349,7 @@ export class ErrorBoundary extends Component<Props, State> {
 
 ---
 
-- [ ] **Step 9: 验证项目可运行**
+- [x] **Step 9: 验证项目可运行**
 
 Run:
 ```bash
@@ -360,7 +360,7 @@ Expected: Vite 开发服务器启动, 浏览器打开看到 "Markdown Editor" �
 
 ---
 
-- [ ] **Step 10: Commit**
+- [x] **Step 10: Commit**
 
 ```bash
 git add -A
